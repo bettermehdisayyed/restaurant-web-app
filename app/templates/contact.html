@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - The Golden Spoon{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Contact Us</h1>
+    <p>Have a question or special request? We'd love to hear from you.</p>
+</section>
+
+<div class="contact-container">
+    <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>Whether you're planning a special event, have dietary requirements, or just want to say hello, reach out to us.</p>
+        <div class="contact-detail">
+            <span>📍</span>
+            <div>
+                <strong>Address</strong>
+                <p>123 Culinary Street<br>Foodville, FC 12345</p>
+            </div>
+        </div>
+        <div class="contact-detail">
+            <span>📞</span>
+            <div>
+                <strong>Phone</strong>
+                <p>(555) 123-4567</p>
+            </div>
+        </div>
+        <div class="contact-detail">
+            <span>✉️</span>
+            <div>
+                <strong>Email</strong>
+                <p>hello@goldenspoon.com</p>
+            </div>
+        </div>
+    </div>
+    <form method="POST" action="{{ url_for('main.contact') }}" class="contact-form">
+        <div class="form-group">
+            <label for="name">Your Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" required value="{{ request.form.name or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" required value="{{ request.form.email or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="message">Message <span class="required">*</span></label>
+            <textarea id="message" name="message" rows="5" required>{{ request.form.message or '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+    </form>
+</div>
+{% endblock %}
