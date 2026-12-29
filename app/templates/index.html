@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Home - The Golden Spoon{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to The Golden Spoon</h1>
+        <p>Exceptional dining experience in the heart of the city. Fresh ingredients, expertly crafted dishes, and warm hospitality.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('main.menu') }}" class="btn btn-primary">View Menu</a>
+            <a href="{{ url_for('main.reservation') }}" class="btn btn-secondary">Reserve a Table</a>
+        </div>
+    </div>
+</section>
+
+<section class="featured">
+    <h2>Featured Dishes</h2>
+    <div class="featured-grid">
+        {% for item in featured %}
+        <div class="menu-card">
+            <div class="menu-card-image">
+                <span class="menu-card-icon">🍽️</span>
+            </div>
+            <div class="menu-card-content">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <div class="menu-card-footer">
+                    <span class="price">${{ "%.2f"|format(item.price) }}</span>
+                    {% if item.is_vegetarian %}<span class="badge badge-veg">Vegetarian</span>{% endif %}
+                    {% if item.is_gluten_free %}<span class="badge badge-gf">Gluten Free</span>{% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="info">
+    <div class="info-grid">
+        <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+                <h3>Visit Us</h3>
+                <p>123 Culinary Street, Foodville, FC 12345</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <span class="info-icon">🕒</span>
+            <div>
+                <h3>Hours</h3>
+                <p>Mon–Thu: 11 AM – 10 PM<br>Fri–Sat: 11 AM – 11 PM<br>Sun: 10 AM – 9 PM</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <span class="info-icon">📞</span>
+            <div>
+                <h3>Contact</h3>
+                <p>(555) 123-4567</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

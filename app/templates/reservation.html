@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Reserve a Table - The Golden Spoon{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Reserve a Table</h1>
+    <p>Book your dining experience with us. We look forward to hosting you.</p>
+</section>
+
+<div class="reservation-container">
+    <form method="POST" action="{{ url_for('main.reservation') }}" class="reservation-form">
+        <div class="form-group">
+            <label for="customer_name">Full Name <span class="required">*</span></label>
+            <input type="text" id="customer_name" name="customer_name" required value="{{ request.form.customer_name or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" required value="{{ request.form.email or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" required value="{{ request.form.phone or '' }}">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="party_size">Party Size <span class="required">*</span></label>
+                <select id="party_size" name="party_size" required>
+                    <option value="">Select party size</option>
+                    {% for i in range(1, 11) %}
+                    <option value="{{ i }}"{% if request.form.party_size|string == i|string %} selected{% endif %}>{{ i }} guest{% if i != 1 %}s{% endif %}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="reservation_date">Date <span class="required">*</span></label>
+                <input type="date" id="reservation_date" name="reservation_date" required value="{{ request.form.reservation_date or '' }}">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="reservation_time">Time <span class="required">*</span></label>
+            <input type="time" id="reservation_time" name="reservation_time" required value="{{ request.form.reservation_time or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="special_requests">Special Requests</label>
+            <textarea id="special_requests" name="special_requests" rows="3">{{ request.form.special_requests or '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Reserve Table</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Menu - The Golden Spoon{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Our Menu</h1>
+    <p>Discover our carefully crafted dishes made with fresh, seasonal ingredients.</p>
+</section>
+
+<div class="menu-filters">
+    <a href="{{ url_for('main.menu') }}" class="filter-btn {% if not active_category %}active{% endif %}">All</a>
+    {% for category in categories %}
+    <a href="{{ url_for('main.category_menu', slug=category.slug) }}" class="filter-btn {% if active_category == category.slug %}active{% endif %}">
+        {{ category.name }}
+    </a>
+    {% endfor %}
+</div>
+
+<section class="menu-section">
+    {% for category in categories %}
+    <div class="category-group" id="{{ category.slug }}">
+        <h2 class="category-title">{{ category.name }}</h2>
+        <div class="menu-grid">
+            {% for item in category.menu_items | sort(attribute='display_order') %}
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <span class="menu-card-icon">🍽️</span>
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>{{ item.name }}</h3>
+                        <span class="price">${{ "%.2f"|format(item.price) }}</span>
+                    </div>
+                    <p>{{ item.description }}</p>
+                    <div class="menu-card-tags">
+                        {% if item.is_vegetarian %}<span class="badge badge-veg">Vegetarian</span>{% endif %}
+                        {% if item.is_gluten_free %}<span class="badge badge-gf">Gluten Free</span>{% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Simple filter interaction
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            buttons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+});
+</script>
+{% endblock %}
